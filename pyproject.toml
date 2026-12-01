@@ -25,6 +25,7 @@ classifiers = [
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
 ]
 
 dynamic = [ "version" ]
@@ -160,6 +161,9 @@ lint.per-file-ignores."docs/*" = [ "I" ]
 lint.per-file-ignores."tests/*" = [ "D" ]
 lint.pydocstyle.convention = "numpy"
 
+[tool.pyproject-fmt]
+max_supported_python = "3.14"
+
 [tool.pytest.ini_options]
 testpaths = [ "tests" ]
 xfail_strict = true
@@ -194,7 +198,7 @@ sort = "Miss"
 legacy_tox_ini = """
 [tox]
 min_version = 4.0
-env_list = lint-code,py{3.12,3.13}
+env_list = lint-code,py{3.12,3.13,3.14}
 skip_missing_interpreters = true
 
 [testenv]

@@ -30,8 +30,10 @@ jobs:
             python: "3.12"
           - os: ubuntu-latest
             python: "3.13"
+          - os: ubuntu-latest
+            python: "3.14"
           - os: macos-latest
-            python: "3.12"
+            python: "3.14"
 
     name: ${{ matrix.name }} Python ${{ matrix.python }}
 

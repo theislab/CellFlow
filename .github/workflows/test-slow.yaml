@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
-        python: ["3.12"]
+        python: ["3.13"]
         group: [1, 2, 3]
 
     name: ${{ matrix.name }} Python ${{ matrix.python }} (group ${{ matrix.group }}/3)
