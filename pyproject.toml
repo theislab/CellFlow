@@ -20,12 +20,12 @@ authors = [
   { name = "Daniil Bobrovskiy" },
   { name = "Guillaume Huguet" },
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 classifiers = [
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
 ]
 
 dynamic = [ "version" ]
@@ -42,8 +42,7 @@ dependencies = [
   "ott-jax[neural]>=0.5",
   "pyarrow",              # required for dask.dataframe
   "scanpy",
-  "scikit-learn==1.5.1",
-  "scipy<1.16",           # see https://github.com/statsmodels/statsmodels/issues/9584
+  "scikit-learn>=1.5.1",
   "session-info",
 ]
 
@@ -87,7 +86,6 @@ optional-dependencies.pp = [
   "pertpy",
   "pynndescent",
   "rdkit",
-  "statsmodels<0.15; python_version<'3.12'", # pertpy 1.0.3 (last for 3.11) imports multipletests removed in 0.15
 ]
 optional-dependencies.test = [
   "cellflow-tools[embedding]",
@@ -163,6 +161,9 @@ lint.per-file-ignores."docs/*" = [ "I" ]
 lint.per-file-ignores."tests/*" = [ "D" ]
 lint.pydocstyle.convention = "numpy"
 
+[tool.pyproject-fmt]
+max_supported_python = "3.14"
+
 [tool.pytest.ini_options]
 testpaths = [ "tests" ]
 xfail_strict = true
@@ -197,7 +198,7 @@ sort = "Miss"
 legacy_tox_ini = """
 [tox]
 min_version = 4.0
-env_list = lint-code,py{3.11,3.12,3.13}
+env_list = lint-code,py{3.12,3.13,3.14}
 skip_missing_interpreters = true
 
 [testenv]
@@ -289,7 +290,7 @@ commands = biber --tool --output_file={tox_root}{/}docs{/}references.bib --nolog
 
 [tool.mypy]
 mypy_path = "$MYPY_CONFIG_FILE_DIR/src"
-python_version = "3.11"
+python_version = "3.12"
 plugins = "numpy.typing.mypy_plugin"
 
 ignore_errors = false
