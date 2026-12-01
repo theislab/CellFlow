@@ -70,6 +70,9 @@ nitpick_ignore_regex = [
     (r"py:class", r"cellflow\..*(K|B|O)"),
     (r"py:class", r"cellflow\._typing.*"),
     (r"py:class", r"cellflow\..*Protocol.*"),
+    # private types that only show up via annotations
+    (r"py:class", r"cellflow\._compat\..*"),
+    (r"py:class", r"cellflow\.data\._dataloader\.OOCTrainSampler"),
 ]
 
 
@@ -99,6 +102,7 @@ myst_heading_anchors = 3
 autosummary_generate = True
 autodoc_member_order = "alphabetical"
 autodoc_typehints = "description"
+always_use_bars_union = True  # use `|` instead of `Union` in types even when building with Python <3.14
 napoleon_google_docstring = False
 napoleon_numpy_docstring = True
 

@@ -34,7 +34,9 @@ class GENOT(BaseSolver):
     vf
         Vector field parameterized by a neural network.
     probability_path
-        Probability path between the latent and the target distributions.
+        Probability path between the latent and the target distributions,
+        e.g. a constant-noise flow or a Brownian bridge. Usually built for you by
+        :meth:`~cellflow.model.CellFlow.prepare_model` from its ``probability_path`` argument.
     data_match_fn
         Function to match samples from the source and the target
         distributions. Depending on the data passed :meth:`step_fn`, it has

@@ -157,3 +157,6 @@ tests/plotting/actual_figures/
 
 # huggingface
 hub/
+
+# template v0.8.0
+.*cache/

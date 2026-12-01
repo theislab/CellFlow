@@ -46,7 +46,7 @@ class CFJaxSCVI(JaxTrainingMixin, BaseModelClass):
     """CellFlow-specific JAX scVI model.
 
     A lightweight VAE that inherits the scvi-tools training and data
-    infrastructure but constructs its own :class:`CFJaxVAE` module,
+    infrastructure but constructs its own ``CFJaxVAE`` module,
     avoiding coupling to upstream ``JaxSCVI.__init__`` kwargs.
 
     Parameters
@@ -62,7 +62,7 @@ class CFJaxSCVI(JaxTrainingMixin, BaseModelClass):
     gene_likelihood
         One of ``'nb'``, ``'poisson'``, ``'normal'``.
     **model_kwargs
-        Forwarded to :class:`CFJaxVAE`.
+        Forwarded to the ``CFJaxVAE`` module.
     """
 
     def __init__(
