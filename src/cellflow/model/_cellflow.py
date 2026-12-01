@@ -211,8 +211,8 @@ class CellFlow:
             If :obj:`None`, use all conditions.
         predict_kwargs
             Keyword arguments for the prediction function
-            :func:`cellflow.solvers._otfm.OTFlowMatching.predict` or
-            :func:`cellflow.solvers._genot.GENOT.predict` used during validation.
+            :meth:`cellflow.solvers.OTFlowMatching.predict` or
+            :meth:`cellflow.solvers.GENOT.predict` used during validation.
 
         Returns
         -------
@@ -276,7 +276,7 @@ class CellFlow:
         """Prepare the model for training.
 
         This function sets up the neural network architecture and specificities of the
-        :attr:`solver`. When :attr:`solver` is an instance of :class:`cellflow.solvers._genot.GENOT`,
+        :attr:`solver`. When :attr:`solver` is an instance of :class:`cellflow.solvers.GENOT`,
         the following arguments have to be passed to ``'condition_encoder_kwargs'``:
 
 
@@ -343,11 +343,9 @@ class CellFlow:
         pool_sample_covariates
             Whether to include sample covariates in the pooling.
         time_freqs
-            Frequency of the sinusoidal time encoding
-            (:func:`ott.neural.networks.layers.sinusoidal_time_encoder`).
+            Frequency of the sinusoidal time encoding.
         time_max_period
-            Controls the frequency of the time embeddings, see
-            :func:`cellflow.networks.utils.sinusoidal_time_encoder`.
+            Controls the frequency of the time embeddings.
         time_encoder_dims
             Dimensions of the layers processing the time embedding in
             :attr:`cellflow.networks.ConditionalVelocityField.time_encoder`.
@@ -519,8 +517,7 @@ class CellFlow:
         monitor_metrics
             Metrics to monitor.
         out_of_core_dataloading
-            If :obj:`True`, use out-of-core dataloading. Uses the :class:`cellflow.data._dataloader.OOCTrainSampler`
-            to load data that does not fit into GPU memory.
+            If :obj:`True`, use out-of-core dataloading to load data that does not fit into GPU memory.
 
         Returns
         -------

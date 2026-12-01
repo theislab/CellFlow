@@ -70,6 +70,9 @@ nitpick_ignore_regex = [
     (r"py:class", r"cellflow\..*(K|B|O)"),
     (r"py:class", r"cellflow\._typing.*"),
     (r"py:class", r"cellflow\..*Protocol.*"),
+    # private types that only show up via annotations
+    (r"py:class", r"cellflow\._compat\..*"),
+    (r"py:class", r"cellflow\.data\._dataloader\.OOCTrainSampler"),
 ]
 
 

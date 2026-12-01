@@ -64,7 +64,7 @@ class BaseModule(abc.ABC, nn.Module):
     #: Whether this block's ``__call__`` accepts an attention mask as its second
     #: positional argument. Declared as a :class:`~typing.ClassVar` so it stays a
     #: pure class-level capability flag and is *not* turned into a ``flax`` module
-    #: field (which would alter the constructor signature). :func:`_apply_modules`
+    #: field (which would alter the constructor signature). ``_apply_modules``
     #: dispatches on this flag instead of hard-coding ``isinstance`` checks.
     takes_attention_mask: ClassVar[bool] = False
 
@@ -357,7 +357,7 @@ class SelfAttentionBlock(BaseModule):
     """
 
     #: This block consumes an attention mask (see :meth:`__call__`), so
-    #: :func:`_apply_modules` forwards ``attention_mask`` to it.
+    #: ``_apply_modules`` forwards ``attention_mask`` to it.
     takes_attention_mask: ClassVar[bool] = True
 
     num_heads: Sequence[int] | int

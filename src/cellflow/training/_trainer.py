@@ -19,12 +19,12 @@ class CellFlowTrainer:
         dataloader
             Data sampler.
         solver
-            :class:`~cellflow.solvers._otfm.OTFlowMatching` or
-            :class:`~cellflow.solvers._genot.GENOT` solver with a conditional velocity field.
+            :class:`~cellflow.solvers.OTFlowMatching` or
+            :class:`~cellflow.solvers.GENOT` solver with a conditional velocity field.
         predict_kwargs
             Keyword arguments for the prediction functions
-            :func:`cellflow.solvers._otfm.OTFlowMatching.predict` or
-            :func:`cellflow.solvers._genot.GENOT.predict` used during validation.
+            :meth:`cellflow.solvers.OTFlowMatching.predict` or
+            :meth:`cellflow.solvers.GENOT.predict` used during validation.
         seed
             Random seed for subsampling validation data.
 
