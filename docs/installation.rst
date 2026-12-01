@@ -1,6 +1,6 @@
 Installation
 ============
-:mod:`cellflow` requires Python version >= 3.11 to run.
+:mod:`cellflow` requires Python version >= 3.12 to run.
 
 PyPI
 ----
