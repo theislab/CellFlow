@@ -7,3 +7,4 @@ Datasets
 
     datasets.ineurons
     datasets.pbmc_cytokines
+    datasets.zesta
