@@ -6,6 +6,7 @@ from huggingface_hub import hf_hub_download
 __all__ = [
     "ineurons",
     "pbmc_cytokines",
+    "zesta",
 ]
 
 _HF_REPO = "theislab/cellflow-datasets"

@@ -40,4 +40,3 @@ CellFlow
     contributing
     references
     notebooks/index
-    datasets
