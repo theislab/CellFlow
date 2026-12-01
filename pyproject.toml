@@ -85,6 +85,7 @@ optional-dependencies.external = [
 ]
 optional-dependencies.pp = [
   "pertpy",
+  "statsmodels<0.15; python_version<'3.12'", # pertpy 1.0.3 (last for 3.11) imports multipletests removed in 0.15
   "pynndescent",
   "rdkit",
 ]
