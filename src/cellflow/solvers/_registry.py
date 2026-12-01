@@ -28,6 +28,6 @@ def register_solver(name: str, solver_cls: type, vf_cls: type) -> None:
 
     Returns
     -------
-    :obj:`None`. Adds ``name -> (solver_cls, vf_cls)`` to :data:`SOLVER_REGISTRY`.
+    :obj:`None`. Adds ``name -> (solver_cls, vf_cls)`` to :data:`~cellflow.solvers.SOLVER_REGISTRY`.
     """
     SOLVER_REGISTRY[name] = (solver_cls, vf_cls)
