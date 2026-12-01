@@ -111,7 +111,9 @@ class OTFlowMatching(BaseSolver):
         vf
             Vector field parameterized by a neural network.
         probability_path
-            Probability path between the source and the target distributions.
+            Probability path between the source and the target distributions,
+            e.g. a constant-noise flow or a Brownian bridge. Usually built for you by
+            :meth:`~cellflow.model.CellFlow.prepare_model` from its ``probability_path`` argument.
         match_fn
             Function to match samples from the source and the target
             distributions. It has a ``(src, tgt) -> matching`` signature,
